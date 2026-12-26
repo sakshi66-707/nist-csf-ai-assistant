@@ -160,9 +160,7 @@ These results represent functional smoke testing rather than comprehensive accur
 
 - Google Colab
 - GPU runtime (NVIDIA T4 recommended)
-- Google Drive
-- Internet access for downloading pretrained models
-- Preprocessed NIST document chunks and FAISS index
+- Internet access for downloading models and project assets
 
 ### Running the Notebook
 
@@ -170,26 +168,38 @@ These results represent functional smoke testing rather than comprehensive accur
 2. Open the notebook in Google Colab.
 3. Navigate to **Runtime → Change runtime type**.
 4. Select a T4 GPU runtime.
-5. Prepare the required project assets in Google Drive.
-6. Run the notebook cells sequentially.
-7. Launch the Gradio interface and enter a cybersecurity question.
+5. Run all notebook cells sequentially.
+6. Open the generated Gradio URL and enter a cybersecurity question.
 
 The notebook installs missing dependencies automatically.
 
-### Expected Data Directory
+### Automatic Data Loading
+
+The notebook automatically downloads the preprocessed NIST CSF 2.0 text chunks and FAISS vector index directly from GitHub.
+
+- No Google Drive access required.
+- No manual data downloads required.
+- No API key required for the public models.
+
+### Project Data Directory
 
 ```text
-MyDrive/
-└── csf-assistant/
-    └── data/
-        ├── raw/
-        │   └── nist_csf_2_0.pdf
-        └── processed/
-            ├── chunks.json
-            └── index.faiss
+data/
+└── processed/
+    ├── pages.json
+    ├── chunks.json
+    └── index.faiss
 ```
 
-**Reproducibility note:** The current notebook loads preprocessed project assets rather than rebuilding the index. These assets and a standalone preprocessing workflow are required for complete reproduction.
+### Reproducibility
+
+The repository includes 64 text chunks and a precomputed FAISS index containing 64 vectors with 384 dimensions.
+
+Both exact-ID retrieval and natural-language question answering have been functionally tested.
+
+The notebook loads existing project assets rather than rebuilding the index. A standalone preprocessing pipeline remains a future improvement.
+
+The Gradio interface generates a temporary public URL and requires an active Colab runtime.
 
 ## Current Limitations
 
@@ -199,7 +209,7 @@ MyDrive/
 - Not all framework identifiers have been comprehensively tested.
 - AI-generated explanations may contain inaccuracies or unsupported claims.
 - Retrieved source references are not independently verified claim-level citations.
-- The current implementation depends on Google Colab and Google Drive.
+- The current implementation is designed for Google Colab with a GPU-enabled runtime, but no longer requires Google Drive. Permanent deployment remains a future improvement.
 - The Gradio interface is a prototype rather than a permanently hosted application.
 
 ## Future Improvements
