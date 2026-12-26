@@ -93,6 +93,27 @@ For general cybersecurity questions, the assistant:
 4. Adjusts relevance scores using cybersecurity function keywords.
 5. Supplies retrieved evidence to the language model.
 6. Generates an answer and displays retrieved source references.
+   
+## Application Demo
+
+### 1. Interactive Chatbot Interface
+
+The Gradio interface provides an interactive environment for exploring NIST CSF 2.0 through natural-language questions and specific framework identifiers.
+
+![Chatbot Interface](screenshots/chatbot_interface.png)
+
+### 2. Exact-ID Retrieval
+
+Retrieves the official NIST statement, generates a simplified AI explanation, and provides the corresponding PDF page reference.
+
+![Exact ID Search](screenshots/exact_id_search.png)
+
+### 3. Semantic Search and RAG
+
+Uses FAISS-based semantic retrieval and Qwen 2.5 to generate context-aware answers with retrieved source references.
+
+![Semantic Search](screenshots/semantic_search.png)
+
 
 ## Example Queries
 
